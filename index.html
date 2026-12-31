@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Arkin AI — Game & 3D Creator</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0c1423;--line:#26344e;--text:#eef3ff;--muted:#93a2bd;--blue:#718cff;--purple:#a477ff;--green:#63dfb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#263665 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,textarea{font:inherit}button{border:1px solid var(--line);background:#1a2740;color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer}button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}.primary{background:linear-gradient(110deg,#557bff,#9568ec);border:0;font-weight:750}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#0b1020e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.5px}.logo{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#5687ff,#a36cff);font-size:20px}.status{font-size:12px;color:var(--green)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 66px)}aside{padding:18px 12px;border-right:1px solid var(--line);background:#0c1220}.navtitle{font-size:10px;color:#65748f;letter-spacing:1.4px;margin:12px 10px}.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin:3px 0;background:transparent;border-color:transparent;color:var(--muted)}.nav.active,.nav:hover{background:#1b2945;color:white}
+main{width:100%;max-width:1500px;margin:auto;padding:24px;min-width:0}.section{display:none}.section.active{display:block}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}h1{font-size:25px;margin:0 0 5px}.sub,.hint{color:var(--muted)}.sub{margin:0}.hint{font-size:12px;line-height:1.5}
+.panel{background:linear-gradient(180deg,#121c2e,#0e1625);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.panelhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:750}.panelbody{padding:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.card{padding:16px;background:#111a2b;border:1px solid var(--line);border-radius:14px}.card b{display:block;margin:7px 0}.card small{color:var(--muted)}.bigicon{font-size:23px}
+textarea,input{width:100%;border:1px solid var(--line);background:#080e19;color:var(--text);border-radius:11px;padding:12px;outline:none}textarea:focus,input:focus{border-color:#718cff}textarea{resize:vertical;min-height:145px}.editor{height:57vh;min-height:330px;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre;tab-size:2}.preview{width:100%;height:57vh;min-height:330px;border:1px solid var(--line);border-radius:10px;background:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.label{display:block;font-size:12px;color:#b8c5dc;margin:0 0 7px}.chatstatus{margin-top:10px;padding:10px 12px;border-radius:10px;background:#0a1322;border:1px solid var(--line);color:var(--muted);font-size:12px}.drop{border:1px dashed #52658b;padding:13px;border-radius:11px}.drop label{cursor:pointer}.drop input{padding:7px;border:0;background:transparent}.result{width:100%;border-radius:10px;margin-top:10px}.mobiletop{display:none}
+@media(max-width:900px){.layout{grid-template-columns:62px minmax(0,1fr)}aside{padding:12px 5px}.nav{justify-content:center;padding:12px 4px;font-size:0}.nav span{font-size:18px}.navtitle,.navtext{display:none}.cards{grid-template-columns:1fr}main{padding:17px 12px}.grid2{grid-template-columns:1fr}.editor,.preview{height:45vh;min-height:300px}}
+@media(max-width:560px){header{padding:0 12px}.status{display:none}.heading{display:block}.heading button{margin-top:10px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">A</div><span>ARKIN AI</span></div><div class="status" id="status">● Studio siap</div><div class="hint">GAME & 3D CREATOR</div></header>
+<div class="layout">
+<aside>
+  <div class="navtitle">WORKSPACE</div>
+  <button class="nav active" data-page="home"><span>⌂</span><span class="navtext">Dashboard</span></button>
+  <button class="nav" data-page="game"><span>🎮</span><span class="navtext">AI Game Creator</span></button>
+  <button class="nav" data-page="model"><span>◇</span><span class="navtext">AI 3D Creator</span></button>
+  <button class="nav" data-page="editorPage"><span>⌘</span><span class="navtext">HTML Editor</span></button>
+</aside>
+<main>
+<section class="section active" id="home">
+ <div class="heading"><div><h1>Selamat datang di Arkin AI</h1><p class="sub">Buat game, konsep 3D, dan website dari deskripsi kamu.</p></div><span class="status">● HTML Studio aktif</span></div>
+ <div class="cards">
+  <div class="card"><div class="bigicon">🎮</div><b>AI Game Creator</b><small>Tulis ide game dan buat kode HTML, CSS, JavaScript.</small></div>
+  <div class="card"><div class="bigicon">◇</div><b>AI 3D Creator</b><small>Buat scene 3D berbasis Three.js dalam HTML.</small></div>
+  <div class="card"><div class="bigicon">⌘</div><b>HTML Studio</b><small>Edit, preview, upload, dan download HTML.</small></div>
+ </div>
+ <div class="panel"><div class="panelhead">Mulai membuat</div><div class="panelbody"><p class="hint">Pilih Game Creator untuk membuat game dari prompt, atau 3D Creator untuk membuat scene 3D. Hasil AI akan masuk ke HTML Editor dan bisa langsung dipreview.</p><div class="actions"><button class="primary" onclick="showPage('game')">🎮 Buat game</button><button onclick="showPage('model')">◇ Buat scene 3D</button><button onclick="showPage('editorPage')">⌘ Buka HTML Editor</button></div><div class="chatstatus" id="modelStatus">Model AI dimuat saat pertama kali kamu menekan tombol Generate. Unduhan model memerlukan koneksi internet dan dapat memakai kuota data.</div></div></div>
+</section>
+<section class="section" id="game">
+ <div class="heading"><div><h1>AI Game Creator</h1><p class="sub">Jelaskan game yang ingin kamu buat. AI akan menulis satu file HTML yang bisa dimainkan.</p></div></div>
+ <div class="panel"><div class="panelhead">🎮 Deskripsi game</div><div class="panelbody">
+  <label class="label" for="gamePrompt">Game seperti apa yang ingin dibuat?</label>
+  <textarea id="gamePrompt" placeholder="Contoh: Buat game platformer 2D dengan karakter yang bisa berlari dan melompat, ada koin, musuh, dan tombol kontrol untuk HP."></textarea>
+  <div class="actions"><button class="primary" id="gameBtn">✦ Generate game HTML</button><button id="gameExample">Isi contoh</button></div>
+  <div class="chatstatus" id="gameStatus">AI akan membuat kode lalu memasukkannya ke HTML Editor. Preview game tersedia setelah proses selesai.</div>
+ </div></div>
+</section>
+<section class="section" id="model">
+ <div class="heading"><div><h1>AI 3D Creator</h1><p class="sub">Buat scene 3D interaktif berbasis Three.js yang berjalan di browser.</p></div></div>
+ <div class="panel"><div class="panelhead">◇ Deskripsi model / scene 3D</div><div class="panelbody">
+  <label class="label" for="modelPrompt">Jelaskan objek atau scene 3D</label>
+  <textarea id="modelPrompt" placeholder="Contoh: Buat scene 3D pulau kecil dengan pohon, rumah, matahari, kamera yang bisa diputar, dan kontrol sentuh."></textarea>
+  <div class="actions"><button class="primary" id="modelBtn">✦ Generate 3D HTML</button><button id="modelExample">Isi contoh</button></div>
+  <div class="chatstatus" id="modelGenStatus">AI membuat kode scene 3D berbasis Three.js. Ini menghasilkan scene di browser, bukan file GLB profesional.</div>
+ </div></div>
+</section>
+<section class="section" id="editorPage">
+ <div class="heading"><div><h1>HTML Editor</h1><p class="sub">Upload, edit, preview, dan download HTML buatan AI atau file kamu.</p></div></div>
+ <div class="panel" style="margin-bottom:14px"><div class="panelhead">Upload file HTML</div><div class="panelbody"><div class="drop"><label for="fileInput">Pilih file .html atau .htm</label><input type="file" id="fileInput" accept=".html,.htm,text/html"><div class="hint" id="fileName">Belum ada file dipilih.</div></div></div></div>
+ <div class="grid2">
+  <div class="panel"><div class="panelhead">⌘ Editor <span class="hint" id="fileLabel">index.html</span></div><div class="panelbody"><textarea id="editor" class="editor" spellcheck="false" autocapitalize="off"><!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proyek Arkin AI</title>
+<style>body{font-family:Arial;background:#111827;color:white;display:grid;place-items:center;min-height:95vh}button{padding:12px 18px;border:0;border-radius:9px;background:#718cff;color:white}</style>
+</head>
+<body><main><h1>Halo dari Arkin AI!</h1><p>Game atau website kamu akan muncul di sini.</p><button onclick="alert('JavaScript berjalan!')">Tes JavaScript</button></main></body>
+</html></textarea>
+   <div class="actions"><button class="primary" id="previewBtn">▶ Preview HTML</button><button id="downloadBtn">↓ Download HTML</button></div>
+  </div></div>
+  <div class="panel"><div class="panelhead">◫ Live Preview</div><div class="panelbody"><iframe id="preview" class="preview" title="Preview HTML" sandbox="allow-scripts allow-forms allow-modals"></iframe><div class="actions"><button id="refreshBtn">↻ Refresh</button></div><p class="hint">Preview dijalankan terpisah dari halaman utama.</p></div></div>
+ </div>
+</section>
+</main>
+</div>
+<script type="module">
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+const $ = id => document.getElementById(id);
+let generator = null, loading = null, currentName = 'index.html';
+
+function setStatus(t){$('status').textContent='● '+t}
+window.showPage = function(page){
+ document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+};
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+
+async function loadAI(){
+ if(generator) return generator;
+ if(loading) return loading;
+ loading=(async()=>{
+  const model='onnx-community/Qwen2.5-0.5B-Instruct';
+  if(navigator.gpu){
+   try{generator=await pipeline('text-generation',model,{dtype:'q4',device:'webgpu'});return generator}
+   catch(e){console.warn('WebGPU tidak tersedia, mencoba CPU',e)}
+  }
+  generator=await pipeline('text-generation',model,{dtype:'q4'});
+  return generator;
+ })();
+ try{return await loading}catch(e){loading=null;throw e}
+}
+function extractHTML(text){
+ const match=text.match(/```(?:html)?\s*([\s\S]*?)```/i);
+ let code=match?match[1].trim():text.trim();
+ const start=code.toLowerCase().indexOf('<!doctype');
+ const htmlStart=code.toLowerCase().indexOf('<html');
+ if(start>0) code=code.slice(start);
+ else if(htmlStart>0) code=code.slice(htmlStart);
+ return code;
+}
+async function generate(kind){
+ const isGame=kind==='game';
+ const prompt=$(isGame?'gamePrompt':'modelPrompt').value.trim();
+ const btn=$(isGame?'gameBtn':'modelBtn');
+ const out=$(isGame?'gameStatus':'modelGenStatus');
+ if(!prompt){alert('Tulis deskripsi dulu.');return}
+ btn.disabled=true;out.textContent='Menyiapkan model AI. Pertama kali perlu mengunduh model dan koneksi internet...';setStatus('Memuat AI');
+ try{
+  const ai=await loadAI();
+  out.textContent='AI sedang membuat kode. Mohon tunggu...';
+  const instruction=isGame
+   ? 'Buat game web lengkap berdasarkan permintaan pengguna. Hasil wajib satu dokumen HTML utuh dengan CSS dan JavaScript tertanam. Game harus benar-benar bisa dimainkan, punya kontrol keyboard dan kontrol sentuh bila relevan, tampilan rapi, instruksi singkat. Jangan gunakan backend. Jika 3D diminta, gunakan Three.js dari CDN. Keluarkan HANYA kode HTML tanpa markdown.'
+   : 'Buat scene 3D interaktif berdasarkan permintaan pengguna dalam satu dokumen HTML utuh. Gunakan Three.js melalui CDN import module, buat geometri, material, pencahayaan, kamera, animasi dan kontrol orbit/touch bila sesuai. Keluarkan HANYA kode HTML tanpa markdown. Ini scene 3D browser, bukan file GLB.';
+  const messages=[
+   {role:'system',content:'Kamu ARKIN AI, ahli pengembangan game HTML5 dan scene 3D web. Jawab dalam bahasa Indonesia jika ada teks penjelasan, tetapi saat diminta kode keluarkan hanya kode lengkap yang siap dijalankan. Jangan membuat placeholder atau memotong kode.'},
+   {role:'user',content:instruction+'\n\nPermintaan pengguna: '+prompt}
+  ];
+  const result=await ai(messages,{max_new_tokens:1500,temperature:0.35,do_sample:true});
+  const generated=result?.[0]?.generated_text;
+  const raw=Array.isArray(generated)?generated[generated.length-1]?.content:(typeof generated==='string'?generated:'');
+  const code=extractHTML(raw||'');
+  if(!code.toLowerCase().includes('<html')&&!code.toLowerCase().includes('<!doctype')) throw new Error('AI belum menghasilkan HTML yang valid. Coba prompt lebih sederhana.');
+  $('editor').value=code;
+  currentName=isGame?'arkin-game.html':'arkin-3d-scene.html';
+  $('fileLabel').textContent=currentName;
+  $('fileName').textContent='Dibuat oleh Arkin AI: '+currentName;
+  runPreview();showPage('editorPage');
+  out.textContent='Selesai! Kode sudah masuk ke HTML Editor.';
+  setStatus('Kode berhasil dibuat');
+ }catch(e){
+  out.textContent='Gagal membuat kode: '+(e?.message||String(e))+' — Periksa koneksi internet atau coba lagi.';
+  setStatus('AI belum siap');
+ }finally{btn.disabled=false}
+}
+function runPreview(){$('preview').srcdoc=$('editor').value;setStatus('Preview diperbarui')}
+function download(){
+ const blob=new Blob([$('editor').value],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=currentName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ setStatus('File siap diunduh');
+}
+$('gameBtn').addEventListener('click',()=>generate('game'));
+$('modelBtn').addEventListener('click',()=>generate('model'));
+$('gameExample').addEventListener('click',()=>$('gamePrompt').value='Buat game platformer 2D. Pemain bisa bergerak ke kiri dan kanan, melompat, mengumpulkan 10 koin, menghindari musuh, ada skor, tombol sentuh untuk HP, dan tombol mulai ulang.');
+$('modelExample').addEventListener('click',()=>$('modelPrompt').value='Buat scene 3D pulau kecil dengan rumput, pohon, rumah kecil, matahari, langit biru, kamera yang bisa diputar dan zoom dengan mouse atau sentuhan.');
+$('previewBtn').addEventListener('click',runPreview);$('refreshBtn').addEventListener('click',runPreview);$('downloadBtn').addEventListener('click',download);
+$('fileInput').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!/\.html?$/i.test(file.name)){alert('Pilih file HTML (.html atau .htm).');return}
+ try{$('editor').value=await file.text();currentName=file.name;$('fileLabel').textContent=file.name;$('fileName').textContent='File dimuat: '+file.name;runPreview();setStatus('File berhasil dimuat')}
+ catch(err){alert('File tidak dapat dibaca.')}
+});
+runPreview();
+</script>
+</body>
+</html>
