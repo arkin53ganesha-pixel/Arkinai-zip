@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Arkin AI — HTML Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0c1423;--line:#26344e;--text:#eef3ff;--muted:#93a2bd;--accent:#718cff;--accent2:#a477ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% -20%,#263665 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input{font:inherit}
+button{border:1px solid var(--line);background:#1a2740;color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer}
+button:hover{filter:brightness(1.13)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:linear-gradient(110deg,#557bff,#9568ec);border:0;font-weight:700}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0b1020e8;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.6px}
+.logo{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#5687ff,#a36cff);font-size:20px;box-shadow:0 0 25px #718aff44}
+.tag{font-size:11px;color:#9eadd0;letter-spacing:1.2px}
+main{max-width:1500px;margin:auto;padding:25px 22px}
+.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+h1{font-size:25px;line-height:1.2;margin:0 0 6px}
+.sub{margin:0;color:var(--muted)}
+.status{font-size:12px;color:#63dfb0;white-space:nowrap}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{min-width:0;background:linear-gradient(180deg,#121c2e,#0e1625);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panelhead{min-height:52px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);font-weight:750}
+.panelbody{padding:14px}
+.filemeta{font-size:12px;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+.editor{display:block;width:100%;height:64vh;min-height:390px;resize:vertical;background:#080e19;color:#dbe6ff;border:1px solid #26344e;border-radius:11px;padding:15px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none;white-space:pre;overflow:auto}
+.preview{width:100%;height:64vh;min-height:390px;border:1px solid #26344e;border-radius:11px;background:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.help{color:var(--muted);font-size:12px;margin:10px 2px 0}
+.drop{border:1px dashed #52658b;border-radius:12px;padding:11px 13px;background:#0b1322}
+.drop label{display:flex;align-items:center;gap:9px;cursor:pointer;color:#dce6ff}
+#fileInput{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#fileName{color:#91a0ba;font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+.footer{text-align:center;color:#687895;font-size:11px;padding:20px 0 4px}
+@media(max-width:850px){main{padding:18px 12px}.workspace{grid-template-columns:1fr}.intro{display:block}.toolbar{margin-top:14px}.editor,.preview{height:48vh;min-height:310px}.tag{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">A</div><span>ARKIN AI</span></div>
+  <div class="tag">HTML CREATIVE STUDIO</div>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <h1>HTML Studio</h1>
+      <p class="sub">Upload, edit, preview, dan download file HTML dalam satu tempat.</p>
+    </div>
+    <div class="status" id="status">● Studio siap</div>
+  </section>
+
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panelhead"><span>Upload file HTML</span><span class="filemeta">.html / .htm</span></div>
+    <div class="panelbody">
+      <div class="drop">
+        <label for="fileInput"><strong>＋ Pilih file HTML</strong><span class="filemeta">dari perangkat kamu</span></label>
+        <input id="fileInput" type="file" accept=".html,.htm,text/html">
+        <div id="fileName">Belum ada file dipilih. Kamu juga bisa mulai dari contoh editor di bawah.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="panelhead"><span>⌘ HTML Editor</span><span class="filemeta" id="editorLabel">index.html</span></div>
+      <div class="panelbody">
+        <textarea id="editor" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off"><!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Pertamaku</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #101827, #273b70);
+    }
+    .card {
+      padding: 32px;
+      text-align: center;
+      border: 1px solid #ffffff33;
+      border-radius: 18px;
+      background: #ffffff12;
+    }
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      background: #718cff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Halo dari Arkin AI!</h1>
+    <p>Edit kode ini, lalu tekan Preview HTML.</p>
+    <button onclick="alert('JavaScript berjalan!')">Coba JavaScript</button>
+  </main>
+</body>
+</html></textarea>
+        <div class="actions">
+          <button class="primary" id="previewBtn">▶ Preview HTML</button>
+          <button id="downloadBtn">↓ Download HTML</button>
+        </div>
+        <p class="help">Edit kode di atas, lalu tekan Preview HTML untuk melihat hasilnya.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelhead"><span>◫ Live Preview</span><span class="filemeta">Hasil website</span></div>
+      <div class="panelbody">
+        <iframe id="preview" class="preview" title="Preview HTML" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+        <div class="actions">
+          <button id="refreshBtn">↻ Refresh preview</button>
+          <button id="newBtn">＋ Dokumen baru</button>
+        </div>
+        <p class="help">Preview berjalan di area terpisah. File yang kamu edit tidak otomatis diunggah ke internet.</p>
+      </div>
+    </div>
+  </section>
+  <div class="footer">ARKIN AI · HTML STUDIO</div>
+</main>
+<script>
+(() => {
+  const editor = document.getElementById('editor');
+  const preview = document.getElementById('preview');
+  const fileInput = document.getElementById('fileInput');
+  const fileName = document.getElementById('fileName');
+  const editorLabel = document.getElementById('editorLabel');
+  const status = document.getElementById('status');
+  let currentFileName = 'index.html';
+
+  function setStatus(message) { status.textContent = '● ' + message; }
+  function runPreview() {
+    preview.srcdoc = editor.value;
+    setStatus('Preview diperbarui');
+  }
+  function downloadHTML() {
+    const blob = new Blob([editor.value], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = currentFileName.toLowerCase().endsWith('.html') || currentFileName.toLowerCase().endsWith('.htm')
+      ? currentFileName : 'index.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus('File siap diunduh');
+  }
+
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') {
+      alert('Pilih file HTML (.html atau .htm).');
+      fileInput.value = '';
+      return;
+    }
+    try {
+      editor.value = await file.text();
+      currentFileName = file.name;
+      editorLabel.textContent = file.name;
+      fileName.textContent = 'File dimuat: ' + file.name;
+      runPreview();
+      setStatus('File berhasil dimuat');
+    } catch (error) {
+      alert('File tidak dapat dibaca. Coba pilih file lain.');
+    }
+  });
+
+  document.getElementById('previewBtn').addEventListener('click', runPreview);
+  document.getElementById('refreshBtn').addEventListener('click', runPreview);
+  document.getElementById('downloadBtn').addEventListener('click', downloadHTML);
+  document.getElementById('newBtn').addEventListener('click', () => {
+    if (!confirm('Mulai dokumen baru? Perubahan yang belum diunduh akan diganti.')) return;
+    editor.value = '<!doctype html>\\n<html lang="id">\\n<head>\\n  <meta charset="UTF-8">\\n  <meta name="viewport" content="width=device-width, initial-scale=1">\\n  <title>Dokumen Baru</title>\\n</head>\\n<body>\\n  <h1>Halo dunia!</h1>\\n</body>\\n</html>';
+    currentFileName = 'index.html';
+    editorLabel.textContent = currentFileName;
+    fileName.textContent = 'Dokumen baru';
+    fileInput.value = '';
+    runPreview();
+  });
+  runPreview();
+})();
+</script>
+</body>
+</html>
