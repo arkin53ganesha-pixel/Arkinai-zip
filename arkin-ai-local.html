@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arkin AI — Creative Coding Studio</title>
+<style>
+:root{--bg:#080b14;--panel:#101625;--panel2:#151e30;--line:#263149;--text:#eef3ff;--muted:#91a0ba;--blue:#6b8cff;--purple:#a477ff;--green:#63dfb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#202c58 0,transparent 45%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2740;color:var(--text);padding:10px 14px;border-radius:10px}button.primary{background:linear-gradient(110deg,#557bff,#9568ec);border:0;font-weight:700}button:disabled{opacity:.55;cursor:wait}
+.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1020d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#5687ff,#a36cff);display:grid;place-items:center;font-size:19px;box-shadow:0 0 25px #718aff55}
+.status{color:var(--green);font-size:12px}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 66px)}
+.side{padding:20px 12px;border-right:1px solid var(--line);background:#0c1220}.navlabel{font-size:10px;color:#65748f;letter-spacing:1.5px;margin:12px 10px}.nav{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;color:var(--muted);cursor:pointer;margin:3px 0}.nav.active,.nav:hover{background:#1b2945;color:white}.nav span{width:20px;text-align:center}.sidefoot{position:sticky;top:90vh;color:#687895;font-size:11px;padding:14px 10px}
+main{padding:25px;min-width:0;max-width:1500px;width:100%;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.heading h1{font-size:25px;margin:0 0 6px}.heading p{margin:0;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:16px}.panel{background:linear-gradient(180deg,#121b2c,#0e1523);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line);font-weight:700}.panelbody{padding:15px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{padding:8px 11px;font-size:12px}.tab.active{background:#2b3e68;border-color:#506eb3}.editor{width:100%;min-height:390px;resize:vertical;background:#080e19;color:#d6e3ff;border:1px solid #26334b;border-radius:10px;padding:15px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;tab-size:2}.preview{width:100%;height:390px;border:1px solid #26334b;border-radius:10px;background:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.field{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a1120;color:white;outline:none}.label{display:block;color:#aab7ce;font-size:12px;margin:13px 0 7px}.chatlog{height:315px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0a1120;border:1px solid var(--line);border-radius:10px}.bubble{padding:11px 12px;border-radius:12px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.bot{background:#19243a;align-self:flex-start}.user{background:#334a83;align-self:flex-end}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1;min-width:0}.hint{color:var(--muted);font-size:12px;line-height:1.5}.result{margin-top:12px;max-width:100%;border-radius:12px;border:1px solid var(--line)}.drop{border:1px dashed #506080;border-radius:12px;padding:22px;text-align:center;color:var(--muted)}.section{display:none}.section.active{display:block}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:18px}.mini{padding:16px;background:#111a2b;border:1px solid var(--line);border-radius:14px}.mini b{display:block;font-size:16px;margin:7px 0}.mini small{color:var(--muted)}.notice{padding:10px 12px;border:1px solid #5d4c27;background:#2b2415;color:#e8d49a;border-radius:10px;font-size:12px;margin-top:12px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:66px minmax(0,1fr)}.side{padding:15px 7px}.nav{justify-content:center;padding:12px 5px}.nav .navtext,.navlabel,.sidefoot{display:none}.brandname{display:none}}
+@media(max-width:560px){.top{padding:0 13px}.top .status{display:none}main{padding:16px 12px}.heading{display:block}.heading h1{font-size:22px}.heading button{margin-top:12px}.cards{grid-template-columns:1fr}.editor,.preview{min-height:320px;height:320px}.panelbody{padding:11px}.side{width:58px}.layout{grid-template-columns:58px minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="logo">A</div><span class="brandname">ARKIN AI</span></div><div class="status" id="status">● Arkin AI Local · Siap</div><div style="font-size:12px;color:#93a2bd">CREATIVE CODING STUDIO</div></header>
+<div class="layout">
+<aside class="side">
+<div class="navlabel">WORKSPACE</div>
+<div class="nav active" data-page="home"><span>⌂</span><span class="navtext">Dashboard</span></div>
+<div class="nav" data-page="code"><span>⌘</span><span class="navtext">HTML Editor</span></div>
+<div class="nav" data-page="chat"><span>✦</span><span class="navtext">AI Programmer</span></div>
+<div class="nav" data-page="image"><span>▧</span><span class="navtext">Image Studio</span></div>
+<div class="nav" data-page="model"><span>◇</span><span class="navtext">3D Studio</span></div>
+<div class="nav" data-page="files"><span>⇧</span><span class="navtext">File Manager</span></div>
+<div class="sidefoot">ARKIN AI · BETA</div>
+</aside>
+<main>
+<section class="section active" id="home"><div class="heading"><div><h1>Selamat datang di Arkin AI</h1><p>Satu studio untuk coding, gambar, dan kreasi 3D.</p></div><button class="primary" onclick="showPage('code')">＋ Buat proyek</button></div>
+<div class="cards"><div class="mini">⌘ <b>HTML Studio</b><small>Tulis kode dan lihat preview langsung.</small></div><div class="mini">▧ <b>Image Studio</b><small>Buat visual PNG dari prompt.</small></div><div class="mini">◇ <b>3D Studio</b><small>Siapkan alur pembuatan aset GLB.</small></div></div>
+<div class="panel"><div class="panelhead">Mulai dengan Arkin AI <span class="status">● Studio siap</span></div><div class="panelbody"><p class="hint">Pilih alat dari menu kiri. AI Programmer menggunakan model lokal di browser dan tidak memerlukan API key.</p><div class="actions"><button class="primary" onclick="showPage('chat')">Chat dengan AI</button><button onclick="showPage('code')">Buka editor</button><button onclick="showPage('image')">Image Studio</button></div></div></div></section>
+<section class="section" id="code"><div class="heading"><div><h1>HTML Editor</h1><p>Tulis HTML, CSS, dan JavaScript lalu jalankan preview.</p></div><button onclick="downloadCode()">↓ Download HTML</button></div>
+<div class="workspace"><div class="panel"><div class="panelhead">⌘ Editor <span class="hint">index.html</span></div><div class="panelbody"><textarea id="editor" class="editor" spellcheck="false"><!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyek Pertamaku</title>
+  <style>
+    body { font-family: Arial; background: #101827; color: white;
+      display: grid; place-items: center; min-height: 90vh; }
+    button { padding: 12px 18px; border: 0; border-radius: 9px;
+      background: #718cff; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Halo dari Arkin AI!</h1>
+    <p>Ubah kode ini, lalu tekan Preview.</p>
+    <button onclick="alert('JavaScript berjalan!')">Coba JavaScript</button>
+  </main>
+</body>
+</html></textarea><div class="actions"><button class="primary" onclick="runPreview()">▶ Preview HTML</button><button onclick="downloadCode()">↓ Download</button><button onclick="resetCode()">Reset contoh</button></div></div></div>
+<div class="panel"><div class="panelhead">◫ Live Preview <span class="hint">Output</span></div><div class="panelbody"><iframe id="preview" class="preview" sandbox="allow-scripts"></iframe><p class="hint">Preview berjalan terpisah dari halaman utama.</p></div></div></div></section>
+<section class="section" id="chat"><div class="heading"><div><h1>AI Programmer</h1><p>Diskusikan kode, minta dibuatkan website, atau cari bug.</p></div></div><div class="panel"><div class="panelhead">✦ Arkin AI Chat <span class="hint">Programmer assistant</span></div><div class="panelbody"><div class="chatlog" id="chatlog"><div class="bubble bot">Halo! Aku Arkin AI. Aku bisa membantu HTML, CSS, JavaScript, debugging, dan ide game. Apa yang ingin kamu buat?</div></div><div class="chatrow"><input id="chatinput" class="field" placeholder="Contoh: Buat website portfolio..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" id="sendbtn" onclick="sendChat()">Kirim</button></div><p class="hint">Arkin AI Local · Tanpa API Key · Gratis. Model AI diunduh saat pertama kali digunakan.</p></div></div></section>
+<section class="section" id="image"><div class="heading"><div><h1>Image Studio</h1><p>Generate gambar dari deskripsi teks.</p></div></div><div class="panel"><div class="panelhead">▧ AI Image Generator</div><div class="panelbody"><label class="label">Deskripsikan gambar</label><textarea id="imageprompt" class="field" rows="4" placeholder="Contoh: Logo futuristik bertema luar angkasa, warna biru dan ungu..."></textarea><div class="actions"><button class="primary" id="imagebtn" onclick="generateImage()">✦ Generate PNG</button></div><div id="imageout" class="hint" style="margin-top:15px">Hasil gambar akan muncul di sini.</div><p class="hint">Edit gambar yang sudah diunggah belum diaktifkan pada starter ini; perlu endpoint image-edit dari provider yang dipilih.</p></div></div></section>
+<section class="section" id="model"><div class="heading"><div><h1>3D Studio</h1><p>Alur pembuatan model 3D dan ekspor GLB/GLTF.</p></div></div><div class="panel"><div class="panelhead">◇ Text to 3D</div><div class="panelbody"><label class="label">Deskripsi model 3D</label><textarea id="modelprompt" class="field" rows="3" placeholder="Contoh: Low-poly rumah modern dua lantai..."></textarea><div class="actions"><button class="primary" id="modelbtn" onclick="generate3D()">Buat model 3D</button></div><div id="modelout" class="hint" style="margin-top:14px">Hubungkan provider 3D yang mendukung ekspor GLB/GLTF di server.</div><div class="notice">Generator GLB/GLTF memerlukan layanan 3D eksternal. Arkin AI menyediakan titik integrasi server, bukan generator 3D mandiri.</div></div></div></section>
+<section class="section" id="files"><div class="heading"><div><h1>File Manager</h1><p>Upload file proyek dan unduh hasilnya.</p></div></div><div class="panel"><div class="panelhead">⇧ Upload file</div><div class="panelbody"><div class="drop"><input type="file" id="fileinput" multiple><p>Upload HTML, CSS, JS, PNG, JPG, GLB, atau GLTF.</p><button class="primary" onclick="uploadFiles()">Upload file terpilih</button></div><div id="fileout" class="hint" style="margin-top:15px">Belum ada file yang diunggah.</div></div></div></section>
+</main></div>
+<script>
+const sample = document.getElementById('editor').value;
+function showPage(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+function runPreview(){document.getElementById('preview').srcdoc=document.getElementById('editor').value;}
+function downloadCode(){const blob=new Blob([document.getElementById('editor').value],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arkin-project.html';a.click();URL.revokeObjectURL(a.href);}
+function resetCode(){document.getElementById('editor').value=sample;runPreview();}
+runPreview();
+function checkStatus(){document.getElementById('status').textContent='● Arkin AI Local · Siap';}
+checkStatus();
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;const log=document.getElementById('chatlog');log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
+async function sendChat(){
+  if(window.runLocalArkinChat){
+    return window.runLocalArkinChat();
+  }
+  alert('Arkin AI sedang dimuat. Tunggu sebentar.');
+}
+async function generateImage(){const prompt=document.getElementById('imageprompt').value.trim(),btn=document.getElementById('imagebtn'),out=document.getElementById('imageout');if(!prompt)return alert('Tulis deskripsi gambar dulu.');btn.disabled=true;out.textContent='Sedang membuat gambar…';try{const r=await fetch('/api/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const d=await r.json();if(!r.ok)throw Error(d.error);out.innerHTML='';const img=document.createElement('img');img.src=d.image;img.className='result';img.style.width='100%';img.alt='Hasil gambar Arkin AI';out.appendChild(img);const a=document.createElement('a');a.href=d.image;a.download='arkin-image.png';a.textContent='Download gambar';a.style.display='block';a.style.marginTop='10px';out.appendChild(a);}catch(e){out.textContent='Gagal: '+e.message;}finally{btn.disabled=false;}}
+async function generate3D(){const prompt=document.getElementById('modelprompt').value.trim(),btn=document.getElementById('modelbtn'),out=document.getElementById('modelout');if(!prompt)return alert('Tulis deskripsi model dulu.');btn.disabled=true;out.textContent='Menghubungi provider 3D…';try{const r=await fetch('/api/model3d',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const d=await r.json();if(!r.ok)throw Error(d.error);out.innerHTML='Model siap: ';const a=document.createElement('a');a.href=d.url;a.download=d.filename||'arkin-model.glb';a.textContent='Download GLB';out.appendChild(a);}catch(e){out.textContent='Belum tersedia: '+e.message;}finally{btn.disabled=false;}}
+async function uploadFiles(){
+ const input=document.getElementById('fileinput'),out=document.getElementById('fileout');
+ if(!input.files.length)return alert('Pilih file dulu.');
+ out.innerHTML='';
+ for(const file of input.files){
+   const url=URL.createObjectURL(file),row=document.createElement('div');
+   row.style.cssText='padding:9px 0;border-bottom:1px solid #263149';
+   row.textContent=file.name+' · '+(file.size/1024).toFixed(1)+' KB — ';
+   const a=document.createElement('a');a.href=url;a.download=file.name;a.textContent='Download';
+   row.appendChild(a);out.appendChild(row);
+ }
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+
+<script type="module">
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+let generator = null;
+let loading = null;
+
+async function loadArkinAI(){
+  if(generator) return generator;
+  if(loading) return loading;
+
+  loading = (async()=>{
+    const model = 'onnx-community/Qwen2.5-0.5B-Instruct';
+
+    if(navigator.gpu){
+      try{
+        generator = await pipeline('text-generation', model, {
+          dtype:'q4',
+          device:'webgpu'
+        });
+        return generator;
+      }catch(error){
+        console.log('WebGPU tidak tersedia, mencoba CPU.', error);
+      }
+    }
+
+    generator = await pipeline('text-generation', model, {dtype:'q4'});
+    return generator;
+  })();
+
+  try{
+    return await loading;
+  }catch(error){
+    loading = null;
+    throw error;
+  }
+}
+
+window.runLocalArkinChat = async function(){
+  const input = document.getElementById('chatinput');
+  const btn = document.getElementById('sendbtn');
+  const message = input.value.trim();
+  if(!message) return;
+
+  addBubble(message,'user');
+  input.value = '';
+  btn.disabled = true;
+  const waiting = addBubble('Menyiapkan Arkin AI lokal...','bot');
+
+  try{
+    waiting.textContent = 'Mengunduh model AI. Pertama kali mungkin membutuhkan waktu dan koneksi internet.';
+    const ai = await loadArkinAI();
+    waiting.textContent = 'Arkin AI sedang berpikir...';
+
+    const history = [{
+      role:'system',
+      content:'Kamu adalah ARKIN AI, asisten programmer ahli HTML, CSS, JavaScript, website dan game. Jawab dalam bahasa Indonesia. Berikan kode yang lengkap dan mudah dipahami.'
+    }];
+
+    const bubbles = [...document.querySelectorAll('#chatlog .bubble')]
+      .filter(el=>el!==waiting)
+      .slice(-9);
+
+    for(const bubble of bubbles){
+      history.push({
+        role:bubble.classList.contains('user') ? 'user' : 'assistant',
+        content:bubble.textContent
+      });
+    }
+
+    const output = await ai(history,{
+      max_new_tokens:256,
+      temperature:0.7,
+      do_sample:true
+    });
+
+    const result = output[0].generated_text;
+    waiting.textContent = result[result.length-1].content || 'Maaf, AI belum memberikan jawaban.';
+  }catch(error){
+    waiting.textContent = 'Gagal menjalankan AI lokal: ' + (error.message || String(error));
+  }finally{
+    btn.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
